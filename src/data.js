@@ -46,6 +46,15 @@ export const projects = [
     href: "https://nula-one.vercel.app/",
     repo: "https://github.com/Juanii10/nula-ecommerce",
   },
+  {
+    id: "battle",
+    title: "Battle City",
+    tags: "Java · JavaFX · Maven · JUnit 5",
+    year: "2026",
+    image: "/battle-city.gif",
+    // Juego de escritorio: sin demo online, solo el código.
+    repo: "https://github.com/Juanii10/battle-city-java",
+  },
 ];
 
 // Otros proyectos: sin demo pública, así que no llevan link. `name` solo va acá si no se traduce

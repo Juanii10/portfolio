@@ -121,10 +121,12 @@ export default function CaseStudy({ i, returnTo, onClose }) {
               </ol>
 
               <div className="case__cta case__x">
-                <a className="case__btn is-main" href={p.href} target="_blank" rel="noreferrer" data-cursor={t.cursor.open}>
-                  <span>{t.work.case.visit}</span><i aria-hidden="true">↗</i>
-                </a>
-                <a className="case__btn" href={p.repo} target="_blank" rel="noreferrer" data-cursor={t.cursor.open}>
+                {p.href && (
+                  <a className="case__btn is-main" href={p.href} target="_blank" rel="noreferrer" data-cursor={t.cursor.open}>
+                    <span>{t.work.case.visit}</span><i aria-hidden="true">↗</i>
+                  </a>
+                )}
+                <a className={`case__btn ${p.href ? "" : "is-main"}`} href={p.repo} target="_blank" rel="noreferrer" data-cursor={t.cursor.open}>
                   <span>{t.work.case.code}</span><i aria-hidden="true">↗</i>
                 </a>
               </div>

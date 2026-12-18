@@ -63,6 +63,7 @@ export const copy = {
         nula: "E-commerce full-stack: catálogo con stock por talle y color, carrito, checkout transaccional y panel de administración.",
         forja: "Sitio institucional para una cadena de gimnasios: pizarra de clases filtrable por sede, planes y presentación de la app.",
         jaz: "Portfolio para una diseñadora gráfica: sitio multipágina con papelería, experimentación, diseño digital y posters.",
+        battle: "Remake del clásico de NES en Java y JavaFX: cooperativo para 2 jugadores, enemigos en oleadas y niveles en texto plano.",
       },
       case: {
         alt: "Vista previa de",
@@ -101,6 +102,17 @@ export const copy = {
             "Sitio multipágina con React y React Router: papelería, experimentación, diseño digital y posters.",
             "Deploy en Cloudflare Pages.",
             "Trabajo iterativo con la clienta: primero una demo, después la versión final.",
+          ],
+        },
+        battle: {
+          role: "Desarrollo en equipo (FIUBA) y extensión individual",
+          summary: "Trabajo práctico de Paradigmas de Programación hecho junto a Alessandro Perez. Después, por mi cuenta, agregué niveles en texto, oleadas, sprites nuevos y tests.",
+          highlights: [
+            "Modelo independiente de la vista: las entidades se dibujan contra una interfaz y solo una implementación conoce JavaFX.",
+            "Colisiones con double dispatch, sin instanceof.",
+            "Niveles en texto plano o XML, con un lector por formato (Strategy) y errores informados por línea y columna.",
+            "4 tipos de enemigos con velocidad, cadencia y blindaje propios, que llegan en oleadas definidas por nivel.",
+            "Tests con JUnit 5 que verifican que cada nivel cargue y que todos los puntos de aparición sean alcanzables.",
           ],
         },
       },
@@ -194,6 +206,7 @@ export const copy = {
         nula: "Full-stack e-commerce: catalog with stock per size and color, cart, transactional checkout and admin panel.",
         forja: "Corporate website for a gym chain: class board filterable by branch, plans and app showcase.",
         jaz: "Portfolio for a graphic designer: multi-page site with stationery, experimentation, digital design and posters.",
+        battle: "Remake of the NES classic in Java and JavaFX: 2-player co-op, enemy waves and plain-text levels.",
       },
       case: {
         alt: "Preview of",
@@ -232,6 +245,17 @@ export const copy = {
             "Multi-page site with React and React Router: stationery, experimentation, digital design and posters.",
             "Deployed on Cloudflare Pages.",
             "Iterative work with the client: a demo first, then the final version.",
+          ],
+        },
+        battle: {
+          role: "Team development (FIUBA) and solo extension",
+          summary: "Programming Paradigms course project built with Alessandro Perez. Afterwards, on my own, I added plain-text levels, enemy waves, new sprites and tests.",
+          highlights: [
+            "Model independent from the view: entities draw against an interface, and only one implementation knows JavaFX.",
+            "Collisions through double dispatch, without instanceof.",
+            "Levels in plain text or XML, with one reader per format (Strategy) and errors reported by line and column.",
+            "4 enemy types with their own speed, fire rate and armor, arriving in waves defined per level.",
+            "JUnit 5 tests that check every level loads and every spawn point is reachable.",
           ],
         },
       },
