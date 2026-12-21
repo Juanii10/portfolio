@@ -63,6 +63,7 @@ export const copy = {
         nula: "E-commerce full-stack: catálogo con stock por talle y color, carrito, checkout transaccional y panel de administración.",
         forja: "Sitio institucional para una cadena de gimnasios: pizarra de clases filtrable por sede, planes y presentación de la app.",
         jaz: "Portfolio para una diseñadora gráfica: sitio multipágina con papelería, experimentación, diseño digital y posters.",
+        ticketing: "Backend distribuido en Rust para la venta de entradas: cluster con log replicado, elección de líder y compras con commit en dos fases.",
         battle: "Remake del clásico de NES en Java y JavaFX: cooperativo para 2 jugadores, enemigos en oleadas y niveles en texto plano.",
       },
       case: {
@@ -104,6 +105,17 @@ export const copy = {
             "Trabajo iterativo con la clienta: primero una demo, después la versión final.",
           ],
         },
+        ticketing: {
+          title: "Ticketing distribuido",
+          role: "Trabajo en grupo (FIUBA): inventario, atención de clientes, analytics y reportes",
+          summary: "Backend para la venta y validación de entradas, hecho entre tres para Programación Concurrente: un cluster de nodos que replica un log, elige líder y cobra con commit en dos fases. Mi parte fue el inventario de asientos y la periferia del nodo, y cada decisión la tomé comparando prototipos medidos.",
+          highlights: [
+            "Inventario con reservas todo o nada y vencimiento: con operaciones largas, el candado por zona rinde 5,6 veces más que uno global, sin deadlocks.",
+            "Atención de clientes con Tokio: 10.000 conexiones con 16 hilos y un tercio de la memoria que un hilo por conexión.",
+            "Validación de ingreso con un actor por puerta, sin Mutex: latencia p99,9 de 1,1 ms contra 14,1 ms del candado global.",
+            "Analytics con contadores atómicos dentro del estado replicado, y reportes batch en un proceso aparte que no frena las ventas.",
+          ],
+        },
         battle: {
           role: "Desarrollo en equipo (FIUBA) y extensión individual",
           summary: "Trabajo práctico de Paradigmas de Programación hecho junto a Alessandro Perez. Después, por mi cuenta, agregué niveles en texto, oleadas, sprites nuevos y tests.",
@@ -126,11 +138,6 @@ export const copy = {
           condor: {
             tag: "Universidad (FIUBA)",
             desc: "Reserva de asientos de vuelos con backend concurrente en Elixir sin frameworks (un GenServer por vuelo, DynamicSupervisor y Registry) y comunicación en tiempo real por WebSockets.",
-          },
-          pulseras: {
-            name: "Configurador de pulseras",
-            tag: "Cliente",
-            desc: "Configurador interactivo de pulseras y dijes integrado al carrito de una tienda Tiendanube.",
           },
         },
       },
@@ -206,6 +213,7 @@ export const copy = {
         nula: "Full-stack e-commerce: catalog with stock per size and color, cart, transactional checkout and admin panel.",
         forja: "Corporate website for a gym chain: class board filterable by branch, plans and app showcase.",
         jaz: "Portfolio for a graphic designer: multi-page site with stationery, experimentation, digital design and posters.",
+        ticketing: "Distributed Rust backend for ticket sales: a cluster with a replicated log, leader election and two-phase commit purchases.",
         battle: "Remake of the NES classic in Java and JavaFX: 2-player co-op, enemy waves and plain-text levels.",
       },
       case: {
@@ -247,6 +255,17 @@ export const copy = {
             "Iterative work with the client: a demo first, then the final version.",
           ],
         },
+        ticketing: {
+          title: "Distributed ticketing",
+          role: "Team project (FIUBA): inventory, client handling, analytics and reports",
+          summary: "Ticket sales and validation backend, built by three of us for a Concurrent Programming course: a node cluster that replicates a log, elects a leader and charges through two-phase commit. My part was the seat inventory and the node's periphery, and I made each decision by comparing measured prototypes.",
+          highlights: [
+            "Inventory with all-or-nothing reservations and expiry: with long operations, per-zone locking runs 5.6 times faster than a global lock, with no deadlocks.",
+            "Client handling with Tokio: 10,000 connections on 16 threads and a third of the memory of a thread per connection.",
+            "Entry validation with one actor per gate, no Mutex: p99.9 latency of 1.1 ms versus 14.1 ms with a global lock.",
+            "Analytics with atomic counters inside the replicated state, and batch reports in a separate process that doesn't slow down sales.",
+          ],
+        },
         battle: {
           role: "Team development (FIUBA) and solo extension",
           summary: "Programming Paradigms course project built with Alessandro Perez. Afterwards, on my own, I added plain-text levels, enemy waves, new sprites and tests.",
@@ -269,11 +288,6 @@ export const copy = {
           condor: {
             tag: "University (FIUBA)",
             desc: "Flight seat booking with a concurrent Elixir backend built without frameworks (one GenServer per flight, DynamicSupervisor and Registry) and real-time WebSocket communication.",
-          },
-          pulseras: {
-            name: "Bracelet configurator",
-            tag: "Client",
-            desc: "Interactive bracelet and charm configurator integrated with a Tiendanube store's cart.",
           },
         },
       },

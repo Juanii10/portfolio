@@ -20,6 +20,32 @@ export const profile = {
 // `image` es opcional (archivo dentro de /public); sin imagen se genera una tarjeta con gradiente.
 export const projects = [
   {
+    id: "nula",
+    title: "Nula",
+    tags: "Astro SSR · React · Express · Prisma · PostgreSQL · JWT",
+    year: "2026",
+    image: "/nula.jpg",
+    href: "https://nula-one.vercel.app/",
+    repo: "https://github.com/Juanii10/nula-ecommerce",
+  },
+  {
+    // Sin `title`: el nombre se traduce (i18n.jsx → work.cases.ticketing.title).
+    id: "ticketing",
+    tags: "Rust · Tokio · TCP",
+    year: "2026",
+    image: "/ticketing.svg",
+    repo: "https://github.com/Juanii10/ticketing-distribuido-rust",
+  },
+  {
+    id: "battle",
+    title: "Battle City",
+    tags: "Java · JavaFX · Maven · JUnit 5",
+    year: "2026",
+    image: "/battle-city.gif",
+    // Juego de escritorio: sin demo online, solo el código.
+    repo: "https://github.com/Juanii10/battle-city-java",
+  },
+  {
     id: "forja",
     title: "Forja",
     tags: "Astro · Tailwind CSS · JavaScript",
@@ -37,24 +63,6 @@ export const projects = [
     href: "https://jazminbianchi-portfolio.pages.dev/",
     repo: "https://github.com/Juanii10/portfolio-Jazmin_Bianchi",
   },
-  {
-    id: "nula",
-    title: "Nula",
-    tags: "Astro SSR · React · Express · Prisma · PostgreSQL · JWT",
-    year: "2026",
-    image: "/nula.jpg",
-    href: "https://nula-one.vercel.app/",
-    repo: "https://github.com/Juanii10/nula-ecommerce",
-  },
-  {
-    id: "battle",
-    title: "Battle City",
-    tags: "Java · JavaFX · Maven · JUnit 5",
-    year: "2026",
-    image: "/battle-city.gif",
-    // Juego de escritorio: sin demo online, solo el código.
-    repo: "https://github.com/Juanii10/battle-city-java",
-  },
 ];
 
 // Otros proyectos: sin demo pública, así que no llevan link. `name` solo va acá si no se traduce
@@ -62,7 +70,6 @@ export const projects = [
 export const archive = [
   { id: "bruma", name: "Bruma Barbería", stack: "Node.js · Express · Astro · React · Tailwind" },
   { id: "condor", name: "Cóndor del Sur", stack: "Elixir/OTP · WebSockets · React · Vite · Docker" },
-  { id: "pulseras", stack: "HTML · CSS · JavaScript · Tiendanube" },
 ];
 
 // Trayectoria: empresa y tecnologías acá; rol, fechas y viñetas en i18n.jsx → about.exp.jobs[id].

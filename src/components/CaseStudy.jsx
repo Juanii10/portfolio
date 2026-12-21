@@ -12,6 +12,7 @@ export default function CaseStudy({ i, returnTo, onClose }) {
   const p = projects[i];
   const { t } = useLang();
   const c = t.work.cases[p.id];
+  const title = p.title ?? c.title;
   const root = useRef();
   const scroll = useRef();
   const closeBtn = useRef();
@@ -85,13 +86,13 @@ export default function CaseStudy({ i, returnTo, onClose }) {
         <article className="case__in">
           <header className="case__head case__x">
             <span className="case__n mono">{String(i + 1).padStart(2, "0")}</span>
-            <h3 className="case__t" id="case-title">{p.title}</h3>
+            <h3 className="case__t" id="case-title">{title}</h3>
           </header>
 
           <div className={`case__grid ${p.image ? "" : "is-solo"}`}>
             {p.image && (
               <figure className="case__fig case__x">
-                <img src={p.image} alt={`${t.work.case.alt} ${p.title}`} />
+                <img src={p.image} alt={`${t.work.case.alt} ${title}`} />
               </figure>
             )}
             <div className="case__body">

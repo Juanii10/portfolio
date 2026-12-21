@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace">
+  <rect width="960" height="720" fill="#09090a"/>
+  <g stroke="rgba(236,235,230,0.06)">
+    <path d="M0 120H960M0 240H960M0 360H960M0 480H960M0 600H960M120 0V720M240 0V720M360 0V720M480 0V720M600 0V720M720 0V720M840 0V720"/>
+  </g>
+
+  <!-- clientes -> lider -->
+  <g fill="none" stroke="rgba(236,235,230,0.35)" stroke-width="1.5">
+    <path d="M150 230 C 260 230, 300 330, 390 350"/>
+    <path d="M150 360 H 388"/>
+    <path d="M150 490 C 260 490, 300 390, 390 370"/>
+  </g>
+  <g fill="#141416" stroke="rgba(236,235,230,0.4)" stroke-width="1.5">
+    <rect x="60" y="208" width="90" height="44" rx="6"/>
+    <rect x="60" y="338" width="90" height="44" rx="6"/>
+    <rect x="60" y="468" width="90" height="44" rx="6"/>
+  </g>
+  <g fill="#ecebe6" font-size="15" text-anchor="middle">
+    <text x="105" y="235">cliente</text>
+    <text x="105" y="365">cliente</text>
+    <text x="105" y="495">molinete</text>
+  </g>
+  <text x="235" y="342" fill="rgba(236,235,230,0.55)" font-size="12" text-anchor="middle">RESERVAR · COMPRAR</text>
+
+  <!-- replicacion lider -> replicas -->
+  <g fill="none" stroke="#c6ff3d" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.75">
+    <path d="M478 330 L 560 200"/>
+    <path d="M478 390 L 560 520"/>
+    <path d="M490 345 L 640 300"/>
+    <path d="M490 375 L 640 420"/>
+  </g>
+  <text x="575" y="366" fill="#c6ff3d" font-size="12" text-anchor="middle" opacity="0.9">REPLICAR</text>
+
+  <!-- nodos -->
+  <circle cx="440" cy="360" r="54" fill="#c6ff3d"/>
+  <text x="440" y="356" fill="#09090a" font-size="17" font-weight="700" text-anchor="middle">N1</text>
+  <text x="440" y="378" fill="#09090a" font-size="12" text-anchor="middle">líder</text>
+  <g fill="#141416" stroke="rgba(236,235,230,0.5)" stroke-width="1.5">
+    <circle cx="580" cy="170" r="36"/>
+    <circle cx="580" cy="550" r="36"/>
+    <circle cx="676" cy="290" r="36"/>
+    <circle cx="676" cy="430" r="36"/>
+  </g>
+  <g fill="#ecebe6" font-size="15" text-anchor="middle">
+    <text x="580" y="175">N2</text>
+    <text x="676" y="295">N3</text>
+    <text x="676" y="435">N4</text>
+    <text x="580" y="555">N5</text>
+  </g>
+
+  <!-- commit en dos fases -->
+  <g fill="none" stroke="rgba(236,235,230,0.35)" stroke-width="1.5">
+    <path d="M460 308 C 520 110, 700 90, 790 110"/>
+    <path d="M460 412 C 520 610, 700 630, 790 610"/>
+  </g>
+  <g fill="#141416" stroke="rgba(236,235,230,0.4)" stroke-width="1.5">
+    <rect x="790" y="86" width="120" height="48" rx="6"/>
+    <rect x="790" y="586" width="120" height="48" rx="6"/>
+  </g>
+  <g fill="#ecebe6" font-size="15" text-anchor="middle">
+    <text x="850" y="115">pagos</text>
+    <text x="850" y="615">mail</text>
+  </g>
+  <g fill="rgba(236,235,230,0.55)" font-size="12" text-anchor="middle">
+    <text x="680" y="78">PREPARE · COMMIT</text>
+    <text x="680" y="652">PREPARE · COMMIT</text>
+  </g>
+
+  <!-- log replicado -->
+  <g transform="translate(60 610)">
+    <text x="0" y="0" fill="rgba(236,235,230,0.55)" font-size="12">log replicado</text>
+    <g fill="none" stroke="rgba(236,235,230,0.4)" stroke-width="1.5">
+      <rect x="0" y="14" width="44" height="28"/>
+      <rect x="44" y="14" width="44" height="28"/>
+      <rect x="88" y="14" width="44" height="28"/>
+      <rect x="132" y="14" width="44" height="28"/>
+    </g>
+    <rect x="176" y="14" width="44" height="28" fill="none" stroke="#c6ff3d" stroke-width="1.5" stroke-dasharray="4 4"/>
+  </g>
+</svg>

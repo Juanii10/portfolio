@@ -11,7 +11,7 @@ function Visual({ p, i }) {
   return (
     <div className="gen" style={{ "--h": p.hue }}>
       <b>{String(i + 1).padStart(2, "0")}</b>
-      <span className="mono">{p.title}</span>
+      <span className="mono">{p.id}</span>
     </div>
   );
 }
@@ -23,6 +23,7 @@ export default function Work() {
   const [active, setActive] = useState(-1);
   const [open, setOpen] = useState(-1);
   const { t } = useLang();
+  const name = (p) => p.title ?? t.work.cases[p.id].title;
 
   useEffect(() => {
     const undo = reveal(root.current.querySelector(".rows"), root.current.querySelectorAll(".row"),
@@ -63,11 +64,11 @@ export default function Work() {
 
       <ul className={`rows ${active >= 0 ? "has-active" : ""}`} onMouseLeave={() => setActive(-1)}>
         {projects.map((p, i) => (
-          <li key={p.title} className={`row ${active === i ? "is-active" : ""}`} onMouseEnter={() => setActive(i)}>
+          <li key={p.id} className={`row ${active === i ? "is-active" : ""}`} onMouseEnter={() => setActive(i)}>
             <button type="button" className="row__open" aria-haspopup="dialog" data-cursor={t.cursor.study}
               onClick={(e) => openCase(i, e.currentTarget)}>
               <span className="row__n mono">{String(i + 1).padStart(2, "0")}</span>
-              <span className="row__t">{p.title}</span>
+              <span className="row__t">{name(p)}</span>
               <span className="row__d">{t.work.desc[p.id]}<small className="mono">{p.tags}</small></span>
               <span className="row__y mono">{p.year}</span>
               <span className="row__arrow" aria-hidden="true">↗</span>
@@ -101,7 +102,7 @@ export default function Work() {
 
       <div className="preview" ref={prev} aria-hidden="true">
         {projects.map((p, i) => (
-          <div key={p.title} className={`preview__item ${active === i ? "is-on" : ""}`}><Visual p={p} i={i} /></div>
+          <div key={p.id} className={`preview__item ${active === i ? "is-on" : ""}`}><Visual p={p} i={i} /></div>
         ))}
       </div>
 
