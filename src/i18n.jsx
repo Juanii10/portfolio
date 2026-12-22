@@ -150,6 +150,7 @@ export const copy = {
       cv: "Descargar CV",
       copied: "Copiado ✓",
       up: "Volver arriba ↑",
+      stats: "Este sitio mide visitas, sin cookies",
     },
   },
 
@@ -300,6 +301,7 @@ export const copy = {
       cv: "Download CV",
       copied: "Copied ✓",
       up: "Back to top ↑",
+      stats: "This site counts visits, no cookies",
     },
   },
 };

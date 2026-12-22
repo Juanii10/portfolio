@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Visitas</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="./panel.css" />
+</head>
+<body>
+<form id="login" hidden>
+  <h1>Visitas</h1>
+  <label for="clave">Clave</label>
+  <input id="clave" type="password" autocomplete="current-password" required />
+  <button class="main">Entrar</button>
+  <p id="login-error" role="alert"></p>
+</form>
+
+<main id="app" hidden>
+  <header>
+    <h1>Visitas</h1>
+    <select id="dias" aria-label="Período">
+      <option value="7">Últimos 7 días</option>
+      <option value="30" selected>Últimos 30 días</option>
+      <option value="90">Últimos 90 días</option>
+      <option value="365">Último año</option>
+    </select>
+    <select id="empresa" aria-label="Empresa"></select>
+    <button id="salir">Salir</button>
+  </header>
+  <p id="error" role="alert"></p>
+
+  <div id="datos">
+    <dl id="cifras"></dl>
+    <section><h2 id="por-dia-t">Visitas por día</h2><div id="por-dia"></div></section>
+    <div class="cols">
+      <section><h2>Tiempo medio por sección</h2><ul id="secciones" class="bars"></ul></section>
+      <section><h2>Proyectos abiertos</h2><ul id="casos" class="bars"></ul></section>
+      <section><h2>Clics</h2><ul id="acciones" class="bars"></ul></section>
+    </div>
+    <section><h2>Detalle</h2><ul id="visitas"></ul></section>
+  </div>
+
+  <section>
+    <h2>Links por empresa</h2>
+    <form id="nuevo">
+      <input id="nombre" aria-label="Empresa" placeholder="Empresa" maxlength="80" required />
+      <button class="main">Crear link</button>
+    </form>
+    <ul id="enlaces"></ul>
+  </section>
+</main>
+<div id="tip" role="status" hidden></div>
+<script type="module" src="./panel.js"></script>
+</body>
+</html>

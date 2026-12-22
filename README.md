@@ -91,6 +91,17 @@ El contenido está separado del código: datos en `data.js` y textos en `i18n.js
 
 Cloudflare Pages está conectado al repo: cada push a `main` publica una versión nueva (build `npm run build`, salida `dist`).
 
+## Estadísticas
+
+`src/track.js` mide el tiempo por sección, los proyectos abiertos y los clics, sin cookies y sin guardar la IP. Los datos van a una base D1 a través de `functions/api/` y se ven en `/panel/`, donde también se crea un link por empresa (`?r=codigo`).
+
+En Cloudflare Pages necesita dos cosas (después de agregarlas hay que volver a desplegar):
+
+- un binding D1 llamado `DB` (las tablas se crean solas);
+- un secreto `PANEL_CLAVE` con la clave del panel.
+
+Sin eso el sitio funciona igual, pero no guarda visitas.
+
 ## Contacto
 
 - Email: darsaut.juani@gmail.com

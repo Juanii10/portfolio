@@ -57,18 +57,18 @@ export default function Contact() {
       </h2>
 
       <div className="contact__row">
-        <a ref={mag} className={`mail ${copied ? "is-copied" : ""}`} href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent(t.contact.subject)}`} target="_blank" rel="noreferrer" data-cursor={t.cursor.write} onClick={copy}>
+        <a ref={mag} data-track="mail" className={`mail ${copied ? "is-copied" : ""}`} href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent(t.contact.subject)}`} target="_blank" rel="noreferrer" data-cursor={t.cursor.write} onClick={copy}>
           <span className="mail__txt">
             <span>{profile.email}</span>
             <span aria-live="polite">{t.contact.copied}</span>
           </span>
           <i aria-hidden="true">↗</i>
         </a>
-        <a className="cv" href={profile.cv[lang]} download data-cursor={t.cursor.download}>
+        <a className="cv" data-track="cv" href={profile.cv[lang]} download data-cursor={t.cursor.download}>
           <span>{t.contact.cv}</span>
           <i aria-hidden="true">↓</i>
         </a>
-        <a className="wa" href={profile.whatsapp} target="_blank" rel="noreferrer" data-cursor={t.cursor.chat}>
+        <a className="wa" data-track="whatsapp" href={profile.whatsapp} target="_blank" rel="noreferrer" data-cursor={t.cursor.chat}>
           <span>WhatsApp</span>
           <small className="mono">{profile.phone}</small>
         </a>
@@ -76,9 +76,10 @@ export default function Contact() {
 
       <footer className="foot mono">
         <span>© {new Date().getFullYear()} {profile.name}</span>
+        <span>{t.contact.stats}</span>
         <span className="foot__links">
           {profile.links.map((l) => (
-            <a key={l.label} className="social" href={l.href} target="_blank" rel="noreferrer" data-cursor={t.cursor.open}>
+            <a key={l.label} className="social" data-track={l.icon} href={l.href} target="_blank" rel="noreferrer" data-cursor={t.cursor.open}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[l.icon]} /></svg>
               <span>{l.label}</span>
               <i aria-hidden="true">↗</i>

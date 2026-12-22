@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { projects } from "../data.js";
 import { state } from "../state.js";
+import { trackCase } from "../track.js";
 import { useLang } from "../i18n.jsx";
 
 // Panel de caso de estudio a pantalla completa. Vive en un portal (fuera de <main>) para poder
@@ -43,6 +44,8 @@ export default function CaseStudy({ i, returnTo, onClose }) {
     if (tl.current) tl.current.timeScale(1.8).reverse();
     else done.current();
   };
+
+  useEffect(() => trackCase(p.id), [p.id]);
 
   // Bloqueo de scroll + foco. Todo se deshace al desmontar (cuando terminó la salida).
   useEffect(() => {
@@ -123,11 +126,11 @@ export default function CaseStudy({ i, returnTo, onClose }) {
 
               <div className="case__cta case__x">
                 {p.href && (
-                  <a className="case__btn is-main" href={p.href} target="_blank" rel="noreferrer" data-cursor={t.cursor.open}>
+                  <a className="case__btn is-main" href={p.href} data-track={`demo:${p.id}`} target="_blank" rel="noreferrer" data-cursor={t.cursor.open}>
                     <span>{t.work.case.visit}</span><i aria-hidden="true">↗</i>
                   </a>
                 )}
-                <a className={`case__btn ${p.href ? "" : "is-main"}`} href={p.repo} target="_blank" rel="noreferrer" data-cursor={t.cursor.open}>
+                <a className={`case__btn ${p.href ? "" : "is-main"}`} href={p.repo} data-track={`codigo:${p.id}`} target="_blank" rel="noreferrer" data-cursor={t.cursor.open}>
                   <span>{t.work.case.code}</span><i aria-hidden="true">↗</i>
                 </a>
               </div>
